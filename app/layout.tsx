@@ -1,23 +1,14 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Syne } from 'next/font/google'
+import { Saira, Unbounded } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-const display = Syne({
-  variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-})
+const titulo = Unbounded({ variable: '--font-titulo', subsets: ['latin'] })
+const texto = Saira({ variable: '--font-texto', subsets: ['latin'] })
 
 const BASE_URL = 'https://dalepersys.com'
 const TITLE = 'DALE PERSYS — RKT, Turreo y Remixes Bolicheros'
 const DESCRIPTION =
-  'DALE PERSYS — DJ y productor de RKT de Argentina. Sets bolicheros, remixes exclusivos y colaboraciones con la movida urbana. Puro perreo, pura pista.'
+  'DALE PERSYS — DJ y productor de RKT de Neuquén, Argentina. Sets bolicheros, remixes exclusivos y colaboraciones con la movida urbana. Puro perreo, pura pista.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -38,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: TITLE,
     description:
-      'DJ y productor de RKT de Argentina. Sets bolicheros, remixes exclusivos y la energía de la pista al límite.',
+      'DJ y productor de RKT de Neuquén, Argentina. Sets bolicheros, remixes exclusivos y la energía de la pista al límite.',
     type: 'website',
     url: '/',
     siteName: 'Dale Persys',
@@ -76,7 +67,7 @@ const jsonLd = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#020403',
   width: 'device-width',
   initialScale: 1,
 }
@@ -89,15 +80,14 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} bg-background`}
+      className={`${titulo.variable} ${texto.variable}`}
     >
-      <body className="font-sans antialiased">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
