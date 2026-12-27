@@ -1,61 +1,23 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 const links = [
-  { label: 'Sobre Mí', href: '#sobre-mi' },
-  { label: 'Spotify', href: '#spotify' },
-  { label: 'Fotos', href: '#fotos' },
-  { label: 'Contacto', href: '#contacto' },
+  ['Sobre mí', '#sobre-mi'],
+  ['Música', '#musica'],
+  ['Fotos', '#fotos'],
+  ['Contacto', '#contacto'],
 ]
 
+/** Un pedazo de cinta de papel pegado arriba de todo. */
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled
-        ? 'border-b border-border bg-background/70 backdrop-blur-xl py-3'
-        : 'bg-transparent py-5' // Agregado bg-transparent para evitar cortes raros en el degradado del hero
-        }`}
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
-        <a
-          href="#hero"
-          className="flex items-center gap-2 font-heading text-sm font-extrabold tracking-[0.25em] text-foreground select-none"
-        >
-          {/* Un toque de animación pulse al punto neón le da mucha vida en estéticas de boliche */}
-          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-neon shadow-[0_0_10px_#f43f5e]" />
-          DALE PERSYS
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-[60] flex justify-center md:top-5">
+      <nav aria-label="Principal" className="cinta pointer-events-auto flex -rotate-1 items-center px-4 md:px-6">
+        <a href="#hero" aria-label="Dale Persys, volver al inicio" className="hidden px-3 py-2 sm:block">
+          <span className="logo-mascara block h-6 w-14 bg-current" />
         </a>
-
-        {/* Enlaces de navegación centraditos */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-200 hover:text-neon"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href="#contacto"
-          className="hidden sm:inline-block rounded-full border border-neon/50 px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-neon transition-all duration-300 hover:bg-neon hover:text-background hover:shadow-[0_0_15px_rgba(244,63,94,0.5)]"
-        >
-          Contratar
-        </a>
+        {links.map(([t, h]) => (
+          <a key={h} href={h} className="px-2.5 py-3 text-[15px] font-bold underline-offset-4 hover:underline hover:decoration-[3px] sm:px-4">
+            {t}
+          </a>
+        ))}
       </nav>
     </header>
   )

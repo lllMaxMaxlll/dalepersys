@@ -1,18 +1,10 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Syne } from 'next/font/google'
+import { Anton, Archivo, Bowlby_One } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-const display = Syne({
-  variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-})
+const angosta = Anton({ variable: '--font-angosta', subsets: ['latin'], weight: '400' })
+const gorda = Bowlby_One({ variable: '--font-gorda', subsets: ['latin'], weight: '400' })
+const texto = Archivo({ variable: '--font-texto', subsets: ['latin'] })
 
 const BASE_URL = 'https://dalepersys.com'
 const TITLE = 'DALE PERSYS — RKT, Turreo y Remixes Bolicheros'
@@ -76,7 +68,7 @@ const jsonLd = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#ffec00',
   width: 'device-width',
   initialScale: 1,
 }
@@ -89,15 +81,14 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} bg-background`}
+      className={`${angosta.variable} ${gorda.variable} ${texto.variable}`}
     >
-      <body className="font-sans antialiased">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
