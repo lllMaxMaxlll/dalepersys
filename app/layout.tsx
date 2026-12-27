@@ -1,18 +1,10 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Syne } from 'next/font/google'
+import { Instrument_Sans, Science_Gothic } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-const display = Syne({
-  variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-})
+// El eje de ancho (wdth) es el que estira los títulos con el scroll.
+const ancha = Science_Gothic({ variable: '--font-ancha', subsets: ['latin'], axes: ['wdth'], adjustFontFallback: false })
+const texto = Instrument_Sans({ variable: '--font-texto', subsets: ['latin'] })
 
 const BASE_URL = 'https://dalepersys.com'
 const TITLE = 'DALE PERSYS — RKT, Turreo y Remixes Bolicheros'
@@ -76,7 +68,7 @@ const jsonLd = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#ff3324',
   width: 'device-width',
   initialScale: 1,
 }
@@ -89,15 +81,14 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} bg-background`}
+      className={`${ancha.variable} ${texto.variable}`}
     >
-      <body className="font-sans antialiased">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

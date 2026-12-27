@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Dale Persys, key visual: la ventana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@50..200,900&family=Instrument+Sans:wght@600&display=block">
+<style>body{margin:0;overflow:hidden;background:#ff3324;color:#0b090a}canvas{position:fixed;inset:0;width:100vw;height:100vh}
+h1{position:fixed;left:4.5vw;margin:0;font:900 calc(var(--u)*10.4) 'Science Gothic';font-stretch:58%;line-height:.86;letter-spacing:-.03em;text-transform:uppercase;bottom:calc(var(--u)*5)}
+p{position:fixed;right:4.5vw;bottom:calc(var(--u)*5);margin:0;font:600 calc(var(--u)*3) 'Instrument Sans';line-height:1.2;text-align:right}
+:root{--u:min(1vw,1.25vh)}@media(orientation:portrait){:root{--u:1vw}h1{font-size:12.2vw;font-stretch:50%}p{display:none}}</style>
+<canvas></canvas><h1>La pista<br>no descansa</h1><p>RKT, turreo y remixes<br>bolicheros. Desde Argentina.</p>
+<script type="module">
+// La placa roja, el logo calado y la fiesta detras. Funciona en cualquier proporcion.
+const txt=await (await fetch('../public/logo.svg')).text();const logo=new Path2D(txt.match(/ d="([^"]+)"/)[1]);
+// Cuadros del video: la misma fiesta con otra luz.
+const fotos=await Promise.all(['3','9','0'].map(async n=>{const f=new Image();f.src=`cuadro-${n}.jpg`;await f.decode();return f}));
+const luces=[[190,60,255],[40,150,255],[150,190,255]];
+const c=document.querySelector('canvas'),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext('2d');
+const vert=H>W,n=vert?(H/W>1.5?3:2):1,w=W*(vert?.95:Math.min(.9,.9*H*1.62/W)),k=w/1000,h=412*k,X=(W-w)/2;
+const paso=h*1.03,Y0=vert?H*(n>2?.085:.04):H*.06;
+x.fillStyle='#ff3324';x.fillRect(0,0,W,H);
+for(let j=0;j<n;j++){const Y=Y0+j*paso,t=document.createElement('canvas');t.width=W;t.height=H;const q=t.getContext('2d');
+ q.setTransform(k,0,0,k,X,Y);q.save();q.clip(logo,'evenodd');q.setTransform(1,0,0,1,0,0);
+ const fh=w*1.06*9/16;q.drawImage(fotos[j],X-w*.03,Y-(fh-h)*.42,w*1.06,fh);
+ // paredes del calado: placas cada vez mas hondas, tenidas por la luz del cuadro
+ const placa=new Path2D();placa.rect(-9e3,-9e3,2e4,2e4);placa.addPath(logo);
+ for(let i=9;i>0;i--){const d=i*1.7,f=.85-.6*i/9;q.setTransform(k,0,0,k,X+d*k*.55,Y+d*k);q.fillStyle=`rgb(${luces[j].map(v=>v*f)})`;q.fill(placa,'evenodd')}
+ q.restore();x.drawImage(t,0,0)}
+await document.fonts.ready;document.title+=' ok';
+</script></html>
